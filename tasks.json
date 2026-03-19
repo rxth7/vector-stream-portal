@@ -1,0 +1,292 @@
+{
+  "version": "2.0",
+  "generated_at": "2026-03-19T06:45:09Z",
+  "total_tasks": 19,
+  "completed_tasks": 0,
+  "failed_tasks": 0,
+  "status": "pending",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "frontend",
+      "type": "page",
+      "title": "Context: CartContext provider",
+      "description": "Implement CartContext provider (React, handles cart state, fetching/updating from backend, provides add/remove/update functions and exposes cart data). File exports CartContext and CartProvider.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/context/CartContext.jsx"
+    },
+    {
+      "id": "task_002",
+      "category": "frontend",
+      "type": "page",
+      "title": "Context: AuthContext provider",
+      "description": "Implement AuthContext provider (React, manages auth token, user object, login/logout/refresh flows, supplies auth state for routing and protected pages). Exports AuthContext and AuthProvider.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/context/AuthContext.jsx"
+    },
+    {
+      "id": "task_003",
+      "category": "frontend",
+      "type": "page",
+      "title": "Context: WishlistContext provider",
+      "description": "Implement WishlistContext provider (React, handles wishlist fetching/updating from backend, provides add/remove/move-to-cart and exposes wishlist data). Exports WishlistContext and WishlistProvider.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "/frontend/src/context/WishlistContext.jsx"
+    },
+    {
+      "id": "task_004",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Home",
+      "description": "Create Home page (route: '/'): hero section/banner, new arrivals/products carousel, category highlights, and promotions. Must consume CartContext, AuthContext, WishlistContext. Uses shared Header, Footer, HeroSection, ProductCard.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/Home.jsx"
+    },
+    {
+      "id": "task_005",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Cart",
+      "description": "Create Cart page (route: '/cart'): show all cart items, edit qty, remove, cart summary, CTA to checkout. Protected route (requires AuthContext). Uses Header, Footer, ProductCard. Uses CartContext for data.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/Cart.jsx"
+    },
+    {
+      "id": "task_006",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Wishlist",
+      "description": "Create Wishlist page (route: '/wishlist'): list all wishlist items, remove, move-to-cart action, protected route. Uses Header, Footer, ProductCard. Uses WishlistContext.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/Wishlist.jsx"
+    },
+    {
+      "id": "task_007",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: ProductList",
+      "description": "Create ProductList page (route: '/products'): browse/search/filter all products with infinite scroll. Consumes WishlistContext, CartContext. Uses Header, Footer, ProductCard, SearchBar.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/ProductList.jsx"
+    },
+    {
+      "id": "task_008",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: ProductDetail",
+      "description": "Create ProductDetail page (route: '/products/:id'): product info, photos, select size, add to cart/wishlist. Uses Header, Footer, ProductCard. Uses CartContext, WishlistContext.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/ProductDetail.jsx"
+    },
+    {
+      "id": "task_009",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Login",
+      "description": "Create Login page (route: '/login'): user login form (email, password), posts credentials, on success calls AuthContext, redirect to main. Uses Header, Footer.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/Login.jsx"
+    },
+    {
+      "id": "task_010",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Register",
+      "description": "Create Register page (route: '/register'): user registration form, validation, calls backend, on success redirects to login. Uses Header, Footer.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/Register.jsx"
+    },
+    {
+      "id": "task_011",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Checkout",
+      "description": "Create Checkout page (route: '/checkout'): shows order summary, address, shipping, go to payment step, protected route. Uses Header, Footer, CartContext.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/Checkout.jsx"
+    },
+    {
+      "id": "task_012",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Payment",
+      "description": "Create Payment page (route: '/payment'): collects payment info, submits order, shows payment success/failure, protected route. Uses Header, Footer. Depends on checkout completion.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003",
+        "task_011"
+      ],
+      "file_path": "/frontend/src/pages/Payment.jsx"
+    },
+    {
+      "id": "task_013",
+      "category": "frontend",
+      "type": "page",
+      "title": "Page: Orders",
+      "description": "Create Orders page (route: '/orders'): lists user order history, show recent and past orders, expand for details and tracking. Uses Header, Footer, AuthContext.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003"
+      ],
+      "file_path": "/frontend/src/pages/Orders.jsx"
+    },
+    {
+      "id": "task_014",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: Header",
+      "description": "Create shared Header component: navigation (Home, Products, Cart, Wishlist, Login/Register), shows cart/wishlist counters. Consumed by all major pages.",
+      "status": "pending",
+      "dependencies": [
+        "task_004",
+        "task_005",
+        "task_006",
+        "task_007",
+        "task_008",
+        "task_009",
+        "task_010",
+        "task_011",
+        "task_012",
+        "task_013"
+      ],
+      "file_path": "/frontend/src/components/Header.jsx"
+    },
+    {
+      "id": "task_015",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: Footer",
+      "description": "Create shared Footer component: branding, basic navigation, social links. Consumed by all pages.",
+      "status": "pending",
+      "dependencies": [
+        "task_004",
+        "task_005",
+        "task_006",
+        "task_007",
+        "task_008",
+        "task_009",
+        "task_010",
+        "task_011",
+        "task_012",
+        "task_013"
+      ],
+      "file_path": "/frontend/src/components/Footer.jsx"
+    },
+    {
+      "id": "task_016",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: HeroSection",
+      "description": "Create shared HeroSection component for Home page: branding banner, promo, or seasonal focus for landing. Used only by Home.",
+      "status": "pending",
+      "dependencies": [
+        "task_004"
+      ],
+      "file_path": "/frontend/src/components/HeroSection.jsx"
+    },
+    {
+      "id": "task_017",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: ProductCard",
+      "description": "Create shared ProductCard component: displays product image, price, CTA for add-to-cart/wishlist. Used by multiple pages. Leverages context.",
+      "status": "pending",
+      "dependencies": [
+        "task_004",
+        "task_005",
+        "task_006",
+        "task_007",
+        "task_008"
+      ],
+      "file_path": "/frontend/src/components/ProductCard.jsx"
+    },
+    {
+      "id": "task_018",
+      "category": "frontend",
+      "type": "page",
+      "title": "Component: SearchBar",
+      "description": "Create shared SearchBar component for ProductList page: text input, submit handler, filter triggers.",
+      "status": "pending",
+      "dependencies": [
+        "task_007"
+      ],
+      "file_path": "/frontend/src/components/SearchBar.jsx"
+    },
+    {
+      "id": "task_019",
+      "category": "frontend",
+      "type": "entry",
+      "title": "Entry: App.jsx with full routing/providers/pages/components",
+      "description": "Implement App.jsx (main entry point): Imports all 10 main pages: Home('/', Home.jsx), Cart('/cart', Cart.jsx), Wishlist('/wishlist', Wishlist.jsx), Products('/products', ProductList.jsx), ProductDetail('/products/:id', ProductDetail.jsx), Login('/login', Login.jsx), Register('/register', Register.jsx), Checkout('/checkout', Checkout.jsx), Payment('/payment', Payment.jsx), Orders('/orders', Orders.jsx). Wraps with CartContext, AuthContext, WishlistContext providers and includes Header, Footer. Sets up React Router routes, protecting Cart, Wishlist, Checkout, Payment, Orders routes with AuthContext. Shared components (HeroSection, ProductCard, SearchBar) are imported as needed in the appropriate pages.",
+      "status": "pending",
+      "dependencies": [
+        "task_001",
+        "task_002",
+        "task_003",
+        "task_004",
+        "task_005",
+        "task_006",
+        "task_007",
+        "task_008",
+        "task_009",
+        "task_010",
+        "task_011",
+        "task_012",
+        "task_013",
+        "task_014",
+        "task_015",
+        "task_016",
+        "task_017",
+        "task_018"
+      ],
+      "file_path": "/frontend/src/App.jsx"
+    }
+  ]
+}

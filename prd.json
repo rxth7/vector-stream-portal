@@ -1,0 +1,971 @@
+{
+  "project_metadata": {
+    "project_name": "ignite-stream-data",
+    "project_category": "Ecommerce",
+    "description": "StylePark is a premium e-commerce boutique offering contemporary clothing and shoes. The platform features a clean, modern user experience inspired by GlobalDesi.in, with persistent cart/wishlist, smooth transitions, mobile responsiveness, and a premium yellow, black, and white visual identity.",
+    "core_purpose": "Premium digital storefront for clothing and shoes shopping",
+    "target_audience": "Shoppers",
+    "key_features": [
+      "Immersive hero banner and branded layout",
+      "Live product search and suggestions",
+      "Filtered product grids and category navigation",
+      "Detailed product preview with multiple images, zoom, and size selection",
+      "Persistent cart and wishlist with localStorage",
+      "Authenticated user accounts",
+      "Step-by-step checkout with address and payment forms",
+      "Order history with tracking",
+      "Responsive, animated UI and premium minimalist visual identity",
+      "Critical project file structure: all main pages and components created before import in App.jsx; strict src/pages and src/components trees enforced",
+      "Project file structure includes: src/pages/Home.jsx, src/pages/Cart.jsx, src/pages/Wishlist.jsx, src/pages/ProductDetail.jsx, src/pages/Products.jsx, src/pages/Login.jsx, src/pages/Register.jsx, src/pages/Checkout.jsx, src/pages/Payment.jsx, src/pages/Orders.jsx, src/components/Header.jsx, src/components/Footer.jsx, src/components/HeroSection.jsx, src/components/ProductCard.jsx, src/components/SearchBar.jsx, src/context/CartContext.jsx, src/context/AuthContext.jsx, src/context/WishlistContext.jsx"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Landing page drawing users into top deals and new drops; strong branding and immediate access to featured categories.",
+        "sections": [
+          "HeroBanner",
+          "NewArrivalsCarousel",
+          "CategoryHighlightClothing",
+          "CategoryHighlightShoes",
+          "PromoStrip"
+        ],
+        "content_notes": "The Home page welcomes users with a full-width animated hero banner (yellow/white/black overlays). Below is a horizontally scrolling 'New In' category carousel. Sectioned product highlights for 'Clothing', 'Shoes' each with a mini grid (4-6 items with ProductCard component). Promo strip for discounts or free shipping. Includes the sticky Header (with Logo, nav, search and user/cart/wishlist icons) and Footer. White/black/yellow pattern backgrounds reinforce premium branding. Mobile layout stacks sections vertically and features a swipeable product carousel for each highlighted category. All interactive elements feature hover/focus/touch transitions—header is sticky on scroll. Breadcrumbs are not shown on the homepage. Call-to-action (CTA) directs to main category listings.",
+        "data_needs": [
+          "GET /api/products?badges=new",
+          "GET /api/products?category=clothing",
+          "GET /api/products?category=shoes"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "ProductList",
+        "route": "/products",
+        "show_in_nav": false,
+        "nav_order": 2,
+        "purpose": "Main shopping interface for browsing, filtering, and searching all products.",
+        "sections": [
+          "CategoryNavSticky",
+          "SearchAndFilters",
+          "ProductGrid",
+          "PaginationOrInfiniteScroll"
+        ],
+        "content_notes": "ProductList page lists products by category, badge, or search result. Features sticky CategoryNav, visible Breadcrumbs, live SearchBar, filter sidebar (collapsible on mobile) for price, size, badges, sort dropdown. Main grid uses ProductGrid and ProductCard components; card hover reveals quick actions (add to cart, wishlist). Infinite scroll or pagination (desktop) and swipe/scroll (mobile). Responsive grid switches columns/readjusts for small screens. Empty/search-not-found state shows a premium illustration and alternative suggestions.",
+        "data_needs": [
+          "GET /api/products"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "ProductDetail",
+        "route": "/products/:id",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Showcases individual product details, images, sizes, and purchase actions.",
+        "sections": [
+          "Breadcrumbs",
+          "ProductGallery",
+          "ProductDetailPanel",
+          "RelatedProducts"
+        ],
+        "content_notes": "ProductDetail page shows full product info, multiple large images (ProductGallery with thumbnails, zoom, swipe on mobile), visible Breadcrumbs at top. Details panel (ProductDetailPanel) on right/under for mobile: name, price + discount, badges, full description, size picker, add-to-cart (with disabled if out of stock or no size), wishlist button, and badges. Social share icons, related items carousel below. Scroll animations and hover states throughout. Error state for invalid product ID.",
+        "data_needs": [
+          "GET /api/products/:id"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Cart",
+        "route": "/cart",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "View, update, and proceed to buy products saved in cart.",
+        "sections": [
+          "CartList",
+          "CartSummary"
+        ],
+        "content_notes": "Cart page displays all cart items in CartList (CartItem). Each lists image, name, size, quantity (up/down adjustment), individual/total price, stock status, remove button. Cart summary panel shows subtotal, shipping, estimated total, CTA to checkout. Handles empty state (cute illustration + link to continue shopping). Responsive for mobile (list collapses/expands each item, sticky footer for checkout summary).",
+        "data_needs": [
+          "GET /api/cart"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Wishlist",
+        "route": "/wishlist",
+        "show_in_nav": true,
+        "nav_order": 3,
+        "purpose": "Allows users to save favorite products for later and move to cart smoothly.",
+        "sections": [
+          "WishlistList"
+        ],
+        "content_notes": "Wishlist page lists all saved items using WishlistList (WishlistItem). Each card: product image, name, (first) size, add-to-cart button, remove. Handles empty wishlist (encourages user with CTA). Responsive: grid/list switches for mobile. Sticky header for navigation.",
+        "data_needs": [
+          "GET /api/wishlist"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "OrderCheckout",
+        "route": "/checkout",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Handles full checkout and payment flow for completing purchases.",
+        "sections": [
+          "CheckoutForm",
+          "PaymentForm",
+          "OrderSummary"
+        ],
+        "content_notes": "OrderCheckout/Payment page is a stepper form: shipping address (CheckoutForm), shipping method select, then payment method selection (PaymentForm). Ends with OrderSummary and confirmation. Shows progress bar at the top. For mobile, sections collapse into steps. Uses persistent cart data—handles errors like out-of-stock gracefully.",
+        "data_needs": [
+          "GET /api/cart",
+          "POST /api/orders"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "OrderHistory",
+        "route": "/orders",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Gives users a record of all previous/pending orders and a view into current shipment tracking.",
+        "sections": [
+          "OrderHistoryList",
+          "OrderTrackingPanel"
+        ],
+        "content_notes": "OrderHistory page lists past orders using OrderHistoryList. Each can be expanded to show OrderTrackingPanel with shipment steps/status. Badge for 'On the way', 'Delivered', etc. Handles empty state, clickable order numbers for details.",
+        "data_needs": [
+          "GET /api/orders"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Login",
+        "route": "/login",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Allows users to authenticate to manage cart, wishlist, and orders.",
+        "sections": [
+          "LoginForm"
+        ],
+        "content_notes": "Login page: clean form UI with brand colors. Inputs for email + password, validation, 'forgot password' (mocked), submit button. Inline error/success banners as needed. CTA to register.",
+        "data_needs": [
+          "POST /api/auth/login"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Register",
+        "route": "/register",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Create new user account for order tracking and wishlist functionalities.",
+        "sections": [
+          "RegisterForm"
+        ],
+        "content_notes": "Register page: similar clean UI, fields for full name, email, password (repeat for confirmation), validation, submit, auto-login on register. Switch to login CTA. Shows errors if email exists/invalid.",
+        "data_needs": [
+          "POST /api/auth/register"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Orders",
+        "route": "/orders",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Displays the user’s order history and access to each order’s details.",
+        "sections": [
+          "OrderHistoryList"
+        ],
+        "content_notes": "Orders page provides a history of placed orders with status and links to each order's details. Leverages OrderHistoryList; route path is /orders.",
+        "data_needs": [
+          "GET /api/orders"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Products",
+        "route": "/products",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Product listing homepage, routed at /products, with filtering and search.",
+        "sections": [
+          "CategoryNav",
+          "SearchBar",
+          "ProductGrid"
+        ],
+        "content_notes": "Products page is the main listing of products, entry at /products. Uses ProductGrid, SearchBar, CategoryNav, and provides filter/search utilities. File: src/pages/Products.jsx.",
+        "data_needs": [
+          "GET /api/products"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "Checkout",
+        "route": "/checkout",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Handles the shipping and address entry part of checkout, presents summary before payment.",
+        "sections": [
+          "CheckoutForm",
+          "OrderSummary"
+        ],
+        "content_notes": "Checkout page renders main checkout flow. Includes CheckoutForm, OrderSummary, and payment step. File: src/pages/Checkout.jsx.",
+        "data_needs": [
+          "GET /api/cart",
+          "POST /api/orders"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "Payment",
+        "route": "/payment",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "Handles payment method entry and confirmation during checkout.",
+        "sections": [
+          "PaymentForm",
+          "OrderSummary"
+        ],
+        "content_notes": "Payment page is part of checkout but separated for project clarity. Handles payment method selection and confirmation with mobile support. File: src/pages/Payment.jsx.",
+        "data_needs": [],
+        "is_protected": true
+      }
+    ],
+    "navigation": {
+      "type": "top",
+      "position": "sticky",
+      "style": "modern-premium",
+      "has_logo": true,
+      "has_search": true,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "/"
+        },
+        {
+          "label": "Clothing",
+          "route": "/products?category=clothing"
+        },
+        {
+          "label": "Shoes",
+          "route": "/products?category=shoes"
+        },
+        {
+          "label": "New In",
+          "route": "/products?badges=new"
+        },
+        {
+          "label": "Sale",
+          "route": "/products?badges=sale"
+        },
+        {
+          "label": "Wishlist",
+          "route": "/wishlist"
+        },
+        {
+          "label": "Cart",
+          "route": "/cart"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "MINIMALIST_MONOCHROME",
+      "color_scheme": "Yellow (#FFD600), Black (#111), White (#FFF)",
+      "primary_color": "#FFD600",
+      "secondary_color": "#111",
+      "accent_color": "#FFD600",
+      "font_family": "Inter, Arial, sans-serif (fallback)",
+      "font_type": "Sans-serif, bold for headings, regular for body",
+      "border_radius": "12px universal, 30px pill for CTAs/category nav, 50% icons",
+      "shadow_style": "Box-shadow: 0 2px 16px rgba(0,0,0,0.07), stronger on hover",
+      "animation_style": "Smooth transitions: fade-in, scale-up, slide-in on hover/focus/tap. CSS transition + transform. Product hover = scale + drop shadow, buttons invert colors on hover.",
+      "interaction_style": "Micro-interaction: button tap-down, icon highlight on hover/focus, Click feedback with shadow removal, smooth transitions on page/section entry"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "layout",
+        "used_on": [
+          "Home",
+          "ProductList",
+          "ProductDetail",
+          "Cart",
+          "Wishlist",
+          "OrderCheckout",
+          "OrderHistory"
+        ],
+        "purpose": "Sticky top navigation: store logo (styled text 'StylePark'), category links (Clothing, Shoes), search input, cart/wishlist/user icons. Hamburger menu for mobile. Responsive. Uses LogoText, CategoryNav, SearchBar, IconButton.",
+        "props": [
+          "user",
+          "cartCount",
+          "wishlistCount"
+        ]
+      },
+      {
+        "component_name": "Footer",
+        "type": "layout",
+        "used_on": [
+          "Home",
+          "ProductList",
+          "ProductDetail",
+          "Cart",
+          "Wishlist",
+          "OrderCheckout",
+          "OrderHistory"
+        ],
+        "purpose": "Page footer with links (About, Contact, Privacy, T\u0026Cs), email newsletter, contact info, and social icons.",
+        "props": []
+      },
+      {
+        "component_name": "LogoText",
+        "type": "ui",
+        "used_on": [
+          "Header",
+          "Footer"
+        ],
+        "purpose": "Styled brand name 'StylePark' text, uses custom font, yellow/black/white color mix.",
+        "props": []
+      },
+      {
+        "component_name": "CategoryNav",
+        "type": "ui",
+        "used_on": [
+          "Header",
+          "Home",
+          "ProductList"
+        ],
+        "purpose": "Horizontal (desktop) or accordion (mobile) category nav for Clothing, Shoes, New In, Sale, personalized for current page. Links update query param or navigate.",
+        "props": [
+          "categories",
+          "selected",
+          "onSelect"
+        ]
+      },
+      {
+        "component_name": "SearchBar",
+        "type": "ui",
+        "used_on": [
+          "Header",
+          "Home",
+          "ProductList"
+        ],
+        "purpose": "Search input bar with icon; shows live suggestions and triggers search/filter. Used in header and search section.",
+        "props": [
+          "value",
+          "onSearch",
+          "suggestions"
+        ]
+      },
+      {
+        "component_name": "ProductCard",
+        "type": "ui",
+        "used_on": [
+          "ProductList",
+          "Wishlist",
+          "Home"
+        ],
+        "purpose": "Product grid tile with images (with carousel on hover/slide for desktop, swipe for mobile), badges (New, Sale), discount info, name, and quick action buttons for add to cart/wishlist. Hover/focus animation, mobile touch support.",
+        "props": [
+          "id",
+          "name",
+          "price",
+          "discountPrice",
+          "images",
+          "category",
+          "sizes",
+          "inStock",
+          "badges",
+          "onAddToCart",
+          "onAddToWishlist",
+          "isWishlisted"
+        ]
+      },
+      {
+        "component_name": "ProductGrid",
+        "type": "ui",
+        "used_on": [
+          "ProductList",
+          "Wishlist",
+          "Home"
+        ],
+        "purpose": "Responsive grid layout showing ProductCards with spacing and breakpoint logic. Handles display in ProductList, Wishlist, Home (featured).",
+        "props": [
+          "products"
+        ]
+      },
+      {
+        "component_name": "ProductGallery",
+        "type": "ui",
+        "used_on": [
+          "ProductDetail"
+        ],
+        "purpose": "Image gallery for ProductDetail page. Supports main image, thumbnails, zoom, swipe for mobile.",
+        "props": [
+          "images"
+        ]
+      },
+      {
+        "component_name": "Breadcrumbs",
+        "type": "ui",
+        "used_on": [
+          "ProductDetail",
+          "ProductList"
+        ],
+        "purpose": "Show navigation trail (Home \u003e Shoes \u003e Product), clickable, used on ProductDetail, ProductList.",
+        "props": [
+          "items"
+        ]
+      },
+      {
+        "component_name": "IconButton",
+        "type": "ui",
+        "used_on": [
+          "Header",
+          "ProductCard",
+          "ProductDetail"
+        ],
+        "purpose": "Circular or rounded button for all icons in header, cards, mobile nav. Shows tooltip/ARIA label. Highlight if active (wishlist/cart/etc).",
+        "props": [
+          "icon",
+          "onClick",
+          "label",
+          "active"
+        ]
+      },
+      {
+        "component_name": "ProductDetailPanel",
+        "type": "ui",
+        "used_on": [
+          "ProductDetail"
+        ],
+        "purpose": "Panel displaying all key product info: sizes (select), add to cart, wishlist, price, badges, stock. Handles logic for button disable/state.",
+        "props": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "discountPrice",
+          "sizes",
+          "inStock",
+          "badges",
+          "selectedSize",
+          "onSelectSize",
+          "onAddToCart",
+          "onAddToWishlist",
+          "isWishlisted"
+        ]
+      },
+      {
+        "component_name": "CartItem",
+        "type": "ui",
+        "used_on": [
+          "Cart"
+        ],
+        "purpose": "Lists one item in the cart, with controls for changing quantity, remove. Shows image, size, price, total. Used in Cart.",
+        "props": [
+          "id",
+          "name",
+          "image",
+          "size",
+          "price",
+          "discountPrice",
+          "quantity",
+          "inStock",
+          "onQuantityChange",
+          "onRemove"
+        ]
+      },
+      {
+        "component_name": "CartList",
+        "type": "ui",
+        "used_on": [
+          "Cart"
+        ],
+        "purpose": "Grouped list of CartItems, calculates subtotal, handles no items state.",
+        "props": [
+          "items",
+          "onUpdateQuantity",
+          "onRemove"
+        ]
+      },
+      {
+        "component_name": "WishlistItem",
+        "type": "ui",
+        "used_on": [
+          "Wishlist"
+        ],
+        "purpose": "Render one item saved for later, shows move-to-cart button.",
+        "props": [
+          "id",
+          "name",
+          "image",
+          "price",
+          "discountPrice",
+          "size",
+          "onMoveToCart",
+          "onRemove"
+        ]
+      },
+      {
+        "component_name": "WishlistList",
+        "type": "ui",
+        "used_on": [
+          "Wishlist"
+        ],
+        "purpose": "List of WishlistItems for wishlist page. Shows message if empty.",
+        "props": [
+          "items",
+          "onMoveToCart",
+          "onRemove"
+        ]
+      },
+      {
+        "component_name": "OrderSummary",
+        "type": "ui",
+        "used_on": [
+          "OrderCheckout"
+        ],
+        "purpose": "Panel showing summarized cart for checkout/payment, used in OrderCheckout and Payment.",
+        "props": [
+          "items",
+          "total",
+          "shipping",
+          "address"
+        ]
+      },
+      {
+        "component_name": "CheckoutForm",
+        "type": "ui",
+        "used_on": [
+          "OrderCheckout"
+        ],
+        "purpose": "Collects shipping address, updates order summary, moves to payment step.",
+        "props": [
+          "onSubmit",
+          "userAddress",
+          "shippingOptions"
+        ]
+      },
+      {
+        "component_name": "PaymentForm",
+        "type": "ui",
+        "used_on": [
+          "OrderCheckout"
+        ],
+        "purpose": "Panel for payment method selection, handles card/cod selection, validates input, places order.",
+        "props": [
+          "onSubmit",
+          "orderSummary"
+        ]
+      },
+      {
+        "component_name": "OrderHistoryList",
+        "type": "ui",
+        "used_on": [
+          "OrderHistory"
+        ],
+        "purpose": "List past orders with basic info, clickable to expand details/tracking.",
+        "props": [
+          "orders"
+        ]
+      },
+      {
+        "component_name": "OrderTrackingPanel",
+        "type": "ui",
+        "used_on": [
+          "OrderHistory"
+        ],
+        "purpose": "Shows shipping/tracking status for order, timeline for each step.",
+        "props": [
+          "order"
+        ]
+      },
+      {
+        "component_name": "HeroSection",
+        "type": "ui",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Full-width hero area used as the Home page hero, supporting yellow/black/white branding, headline, subtitle, and main CTA. Handles responsive overlay and animation.",
+        "props": [
+          "title",
+          "subtitle",
+          "backgroundImage",
+          "ctaLabel",
+          "ctaLink"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1300px",
+      "spacing": "var(--section-gap, 32px)",
+      "footer_links": [
+        {
+          "label": "About",
+          "route": "/about"
+        },
+        {
+          "label": "Contact",
+          "route": "/contact"
+        },
+        {
+          "label": "Privacy Policy",
+          "route": "/privacy"
+        },
+        {
+          "label": "Terms \u0026 Conditions",
+          "route": "/terms"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/products",
+        "method": "GET",
+        "purpose": "Get full product catalog with optional filters and sorting (category, price, size, status, search query)",
+        "request_body": "Query params: category (string), search (string), sort (string), min_price (number), max_price (number), size (string), status (string)",
+        "response": "{ products: [ { id, name, description, category, images, price, discount_price, stock, sizes, status, badges } ] }",
+        "auth": false,
+        "used_by": [
+          "ProductList",
+          "ProductDetail",
+          "Wishlist",
+          "Cart"
+        ]
+      },
+      {
+        "endpoint": "/api/products/:id",
+        "method": "GET",
+        "purpose": "Get full detail for an individual product",
+        "request_body": "None",
+        "response": "{ id, name, description, category, images, price, discount_price, stock, sizes, status, badges }",
+        "auth": false,
+        "used_by": [
+          "ProductDetail"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user and return user data",
+        "request_body": "{ email, password }",
+        "response": "{ token, user: { id, name, email } }",
+        "auth": true,
+        "used_by": [
+          "Login"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/register",
+        "method": "POST",
+        "purpose": "Register user and store details",
+        "request_body": "{ name, email, password }",
+        "response": "{ token, user: { id, name, email } }",
+        "auth": false,
+        "used_by": [
+          "Register"
+        ]
+      },
+      {
+        "endpoint": "/api/cart",
+        "method": "GET",
+        "purpose": "Get user's cart items",
+        "request_body": "None",
+        "response": "{ cart: [ { product_id, size, quantity } ] }",
+        "auth": true,
+        "used_by": [
+          "Cart"
+        ]
+      },
+      {
+        "endpoint": "/api/cart",
+        "method": "POST",
+        "purpose": "Add item to cart",
+        "request_body": "{ product_id, size, quantity }",
+        "response": "{ cart: [ { product_id, size, quantity } ] }",
+        "auth": true,
+        "used_by": [
+          "ProductDetail",
+          "Cart"
+        ]
+      },
+      {
+        "endpoint": "/api/cart/:productId",
+        "method": "DELETE",
+        "purpose": "Remove specific item from user's cart",
+        "request_body": "None",
+        "response": "{ success: true }",
+        "auth": true,
+        "used_by": [
+          "Cart"
+        ]
+      },
+      {
+        "endpoint": "/api/wishlist",
+        "method": "GET",
+        "purpose": "Get all wishlist items for user",
+        "request_body": "None",
+        "response": "{ wishlist: [ { product_id, size } ] }",
+        "auth": true,
+        "used_by": [
+          "Wishlist"
+        ]
+      },
+      {
+        "endpoint": "/api/wishlist",
+        "method": "POST",
+        "purpose": "Add product to wishlist",
+        "request_body": "{ product_id, size }",
+        "response": "{ wishlist: [ { product_id, size } ] }",
+        "auth": true,
+        "used_by": [
+          "ProductDetail",
+          "Wishlist"
+        ]
+      },
+      {
+        "endpoint": "/api/wishlist/:productId",
+        "method": "DELETE",
+        "purpose": "Remove item from wishlist",
+        "request_body": "None",
+        "response": "{ success: true }",
+        "auth": true,
+        "used_by": [
+          "Wishlist"
+        ]
+      },
+      {
+        "endpoint": "/api/orders",
+        "method": "GET",
+        "purpose": "Get list of user orders (order history)",
+        "request_body": "None",
+        "response": "{ orders: [ { order_id, items: [ { product_id, name, size, quantity, price, discount_price, image } ], address, payment_method, total, placed_at, status, tracking_info } ] }",
+        "auth": true,
+        "used_by": [
+          "OrderHistory"
+        ]
+      },
+      {
+        "endpoint": "/api/orders",
+        "method": "POST",
+        "purpose": "Place a new order for current cart",
+        "request_body": "{ address, shipping_details, payment_method, cart: [ { product_id, size, quantity } ] }",
+        "response": "{ order_id, total, status, placed_at }",
+        "auth": true,
+        "used_by": [
+          "OrderCheckout",
+          "Cart"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "User",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "password_hash",
+              "type": "string"
+            },
+            {
+              "name": "wishlist",
+              "type": "jsonb"
+            },
+            {
+              "name": "cart",
+              "type": "jsonb"
+            }
+          ],
+          "relationships": [
+            "Order (hasMany)",
+            "Wishlist (jsonb)",
+            "Cart (jsonb)"
+          ],
+          "indexes": [
+            "email"
+          ]
+        },
+        {
+          "model_name": "Product",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "category",
+              "type": "string"
+            },
+            {
+              "name": "images",
+              "type": "jsonb"
+            },
+            {
+              "name": "price",
+              "type": "float"
+            },
+            {
+              "name": "discount_price",
+              "type": "float"
+            },
+            {
+              "name": "stock",
+              "type": "integer"
+            },
+            {
+              "name": "sizes",
+              "type": "jsonb"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "badges",
+              "type": "jsonb"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "category",
+            "status"
+          ]
+        },
+        {
+          "model_name": "Order",
+          "fields": [
+            {
+              "name": "order_id",
+              "type": "uuid"
+            },
+            {
+              "name": "user_id",
+              "type": "uuid"
+            },
+            {
+              "name": "items",
+              "type": "jsonb"
+            },
+            {
+              "name": "address",
+              "type": "jsonb"
+            },
+            {
+              "name": "shipping_details",
+              "type": "jsonb"
+            },
+            {
+              "name": "payment_method",
+              "type": "string"
+            },
+            {
+              "name": "total",
+              "type": "float"
+            },
+            {
+              "name": "placed_at",
+              "type": "timestamp"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "tracking_info",
+              "type": "jsonb"
+            }
+          ],
+          "relationships": [
+            "User (belongsTo)",
+            "Product (jsonb)"
+          ],
+          "indexes": [
+            "user_id",
+            "order_id",
+            "status"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "local",
+      "providers": [
+        "local"
+      ],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [
+        "jpg",
+        "jpeg",
+        "png"
+      ],
+      "max_size": "10MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Pure modular CSS (BEM or CSS modules), no Tailwind",
+      "state_management": "React Context + localStorage sync",
+      "animation": "CSS transitions + transform (no external animation libs); uses :hover, :focus-visible, @media for responsive transitions; keyframes for carousels.",
+      "dependencies": [
+        "react",
+        "react-dom",
+        "react-router-dom@^7.0.0",
+        "clsx",
+        "@faker-js/faker"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "localStorage (API token for session), password hash stored for users.",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "github.com/gin-contrib/cors",
+        "github.com/golang-jwt/jwt"
+      ]
+    }
+  }
+}
